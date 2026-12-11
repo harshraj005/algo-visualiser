@@ -3,7 +3,7 @@
 | Milestone | Status | Notes |
 |---|---|---|
 | M0 Setup | [ ] | |
-| M1 Skeleton + step player | [ ] | |
+| M1 Skeleton + step player | [x] | `ui/player.py`, `registry.py` (with dummy algorithm), `app.py` wired |
 | M2 Sorting | [ ] | |
 | M3 Searching | [ ] | |
 | M4 Graphs + trees | [ ] | |

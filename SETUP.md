@@ -15,7 +15,7 @@
    ```
    Create an EMPTY repo on github.com (no README), then:
    ```
-   git remote add origin https://github.com/<your-username>/algo-visualiser.git
+   git remote add origin https://github.com/harshraj005/algo-visualiser.git
    git push -u origin main
    ```
 4. Start your AI agent in this folder (Claude Code reads CLAUDE.md, Codex reads AGENTS.md).
