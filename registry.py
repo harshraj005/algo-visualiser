@@ -3,6 +3,7 @@
 from typing import Any
 
 from algorithms.graphs import bfs, dfs, dijkstra
+from algorithms.page_replacement import fifo_page_replacement, lru_page_replacement
 from algorithms.scheduling import fcfs, priority_scheduling, round_robin, sjf
 from algorithms.searching import binary_search, linear_search
 from algorithms.sorting import bubble_sort
@@ -10,6 +11,7 @@ from algorithms.trees import bst_inorder, bst_postorder, bst_preorder
 from visuals.bars import render_bars
 from visuals.gantt import render_scheduling
 from visuals.graph_view import render_graph
+from visuals.page_view import render_page_replacement
 
 REGISTRY: dict[str, dict[str, dict[str, Any]]] = {
     "Sorting": {
@@ -98,6 +100,20 @@ REGISTRY: dict[str, dict[str, dict[str, Any]]] = {
             "info": "Preemptive | Time: O(n * total_burst / q) | Space: O(n)",
             "how": "Gives each ready process a fixed time quantum in cyclic order, preempting unfinished ones.",
             "render": render_scheduling,
+        },
+    },
+    "Page Replacement": {
+        "FIFO": {
+            "fn": fifo_page_replacement,
+            "info": "Time: O(n) | Space: O(capacity)",
+            "how": "Evicts the oldest page currently in memory using a FIFO queue.",
+            "render": render_page_replacement,
+        },
+        "LRU": {
+            "fn": lru_page_replacement,
+            "info": "Time: O(n * capacity) | Space: O(capacity)",
+            "how": "Evicts the page that has not been used for the longest time.",
+            "render": render_page_replacement,
         },
     },
 }

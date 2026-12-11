@@ -99,6 +99,16 @@ def main() -> None:
         entry["render"](result)
         return
 
+    if category == "Page Replacement":
+        raw_pages = st.text_input("Page reference string (comma-separated)", value="7, 0, 1, 2, 0, 3, 0, 4")
+        capacity = int(st.number_input("Frame capacity", min_value=1, max_value=10, value=3, step=1))
+        pages = _parse_numbers(raw_pages)
+        if pages is None:
+            return
+        steps = entry["fn"](pages, capacity)
+        render_player(steps, entry["render"], state_key=f"{category}:{algo_name}:{raw_pages}:{capacity}")
+        return
+
     if category == "Graphs":
         weighted = algo_name == "Dijkstra"
         default_edges = "A-B:4, A-C:2, B-D:5, C-D:1" if weighted else "A-B, A-C, B-D, C-E"

@@ -4,8 +4,8 @@ from registry import REGISTRY
 
 
 def test_registry_has_five_categories() -> None:
-    """Registry includes all five MVP categories."""
-    expected = {"Sorting", "Searching", "Graphs", "Trees", "OS Scheduling"}
+    """Registry includes all MVP categories plus Page Replacement."""
+    expected = {"Sorting", "Searching", "Graphs", "Trees", "OS Scheduling", "Page Replacement"}
     assert set(REGISTRY.keys()) == expected
 
 
