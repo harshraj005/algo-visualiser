@@ -53,30 +53,23 @@ def render_player(
         st.session_state["playing"] = False
         st.session_state["step_index"] = 0
 
-    col_slider, col_speed = st.columns([3, 1])
-    if total_steps > 1:
-        chosen = col_slider.slider(
-            "Step",
-            min_value=0,
-            max_value=total_steps - 1,
-            value=st.session_state["step_index"],
-        )
-        if chosen != st.session_state["step_index"]:
-            st.session_state["playing"] = False
-            st.session_state["step_index"] = chosen
-
-    speed = col_speed.slider("Speed (steps/s)", min_value=0.5, max_value=5.0, value=1.5, step=0.5)
+    speed = st.slider("Speed (steps/s)", min_value=0.5, max_value=5.0, value=1.5, step=0.5)
 
     placeholder = st.empty()
     idx = st.session_state["step_index"]
+
+    if st.session_state["playing"]:
+        while st.session_state["step_index"] < total_steps - 1:
+            idx = st.session_state["step_index"]
+            with placeholder.container():
+                st.caption(f"Step {idx + 1} / {total_steps}")
+                render_fn(steps[idx])
+            time.sleep(1.0 / speed)
+            st.session_state["step_index"] += 1
+
+        st.session_state["playing"] = False
+        st.rerun()
+
     with placeholder.container():
         st.caption(f"Step {idx + 1} / {total_steps}")
         render_fn(steps[idx])
-
-    if st.session_state["playing"]:
-        if idx < total_steps - 1:
-            time.sleep(1.0 / speed)
-            st.session_state["step_index"] += 1
-            st.rerun()
-        else:
-            st.session_state["playing"] = False
