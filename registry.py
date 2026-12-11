@@ -2,9 +2,12 @@
 
 from typing import Any
 
+from algorithms.graphs import bfs, dfs, dijkstra
 from algorithms.searching import binary_search, linear_search
 from algorithms.sorting import bubble_sort
+from algorithms.trees import bst_inorder, bst_postorder, bst_preorder
 from visuals.bars import render_bars
+from visuals.graph_view import render_graph
 
 REGISTRY: dict[str, dict[str, dict[str, Any]]] = {
     "Sorting": {
@@ -26,7 +29,39 @@ REGISTRY: dict[str, dict[str, dict[str, Any]]] = {
             "render": render_bars,
         },
     },
-    "Graphs": {},
-    "Trees": {},
+    "Graphs": {
+        "BFS": {
+            "fn": bfs,
+            "info": "Time: O(V + E) | Space: O(V)",
+            "render": render_graph,
+        },
+        "DFS": {
+            "fn": dfs,
+            "info": "Time: O(V + E) | Space: O(V)",
+            "render": render_graph,
+        },
+        "Dijkstra": {
+            "fn": dijkstra,
+            "info": "Time: O((V + E) log V) | Space: O(V)",
+            "render": render_graph,
+        },
+    },
+    "Trees": {
+        "BST Inorder": {
+            "fn": bst_inorder,
+            "info": "Time: O(n) | Space: O(h)",
+            "render": render_graph,
+        },
+        "BST Preorder": {
+            "fn": bst_preorder,
+            "info": "Time: O(n) | Space: O(h)",
+            "render": render_graph,
+        },
+        "BST Postorder": {
+            "fn": bst_postorder,
+            "info": "Time: O(n) | Space: O(h)",
+            "render": render_graph,
+        },
+    },
     "OS Scheduling": {},
 }

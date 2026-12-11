@@ -24,6 +24,42 @@ def _parse_numbers(raw: str) -> list[int] | None:
         return None
 
 
+def _parse_edges(raw: str, weighted: bool) -> list[tuple] | None:
+    """Parse edge list like 'A-B, A-C' or weighted 'A-B:4', max 10 nodes."""
+    parts = [p.strip() for p in raw.split(",") if p.strip()]
+    if not parts:
+        st.error("Please enter at least one edge.")
+        return None
+    edges: list[tuple] = []
+    nodes: set[str] = set()
+    for part in parts:
+        if "-" not in part:
+            st.error(f"Invalid edge '{part}'. Use format A-B" + (" or A-B:4." if weighted else "."))
+            return None
+        left, right = part.split("-", 1)
+        u = left.strip()
+        if weighted:
+            if ":" not in right:
+                st.error(f"Weighted edge '{part}' must include ':weight', e.g. A-B:4.")
+                return None
+            v_str, w_str = right.split(":", 1)
+            v = v_str.strip()
+            try:
+                w = int(w_str.strip())
+            except ValueError:
+                st.error(f"Invalid weight in '{part}'.")
+                return None
+            edges.append((u, v, w))
+        else:
+            v = right.strip()
+            edges.append((u, v))
+        nodes.update([u, v])
+    if len(nodes) > 10:
+        st.error("Please use at most 10 nodes.")
+        return None
+    return edges
+
+
 def main() -> None:
     """Wire sidebar selectors, input controls, and the step player."""
     st.set_page_config(page_title="Algorithm Visualiser", layout="wide")
@@ -39,13 +75,27 @@ def main() -> None:
     entry = algos[algo_name]
     st.caption(entry["info"])
 
+    if category == "Graphs":
+        weighted = algo_name == "Dijkstra"
+        default_edges = "A-B:4, A-C:2, B-D:5, C-D:1" if weighted else "A-B, A-C, B-D, C-E"
+        raw_edges = st.text_input("Edges (comma-separated)", value=default_edges)
+        start = st.text_input("Start node", value="A").strip()
+        edges = _parse_edges(raw_edges, weighted=weighted)
+        if edges is None or not start:
+            return
+        try:
+            steps = entry["fn"](edges, start)
+        except ValueError as exc:
+            st.error(str(exc))
+            return
+        render_player(steps, entry["render"], state_key=f"{category}:{algo_name}:{raw_edges}:{start}")
+        return
+
     if "array_input" not in st.session_state:
         st.session_state["array_input"] = "5, 3, 8, 1, 4"
-
     size = st.sidebar.slider("Random array size", min_value=2, max_value=30, value=8)
     if st.sidebar.button("Random", use_container_width=True):
-        nums = [random.randint(1, 99) for _ in range(size)]
-        st.session_state["array_input"] = ", ".join(str(n) for n in nums)
+        st.session_state["array_input"] = ", ".join(str(random.randint(1, 99)) for _ in range(size))
 
     raw_input = st.text_input("Numbers (comma-separated)", key="array_input")
     arr = _parse_numbers(raw_input)
