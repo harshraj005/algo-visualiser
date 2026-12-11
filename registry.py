@@ -16,6 +16,7 @@ REGISTRY: dict[str, dict[str, dict[str, Any]]] = {
         "Bubble Sort": {
             "fn": bubble_sort,
             "info": "Time: O(n^2) worst/avg, O(n) best | Space: O(1)",
+            "how": "Repeatedly steps through the list, compares adjacent elements, and swaps them if they are in the wrong order.",
             "render": render_bars,
         }
     },
@@ -23,11 +24,13 @@ REGISTRY: dict[str, dict[str, dict[str, Any]]] = {
         "Linear Search": {
             "fn": linear_search,
             "info": "Time: O(n) worst/avg, O(1) best | Space: O(1)",
+            "how": "Checks each element from left to right until the target value is found or the list ends.",
             "render": render_bars,
         },
         "Binary Search": {
             "fn": binary_search,
             "info": "Time: O(log n) worst/avg, O(1) best | Space: O(1)",
+            "how": "Repeatedly halves a sorted search range by comparing the middle element with the target.",
             "render": render_bars,
         },
     },
@@ -35,16 +38,19 @@ REGISTRY: dict[str, dict[str, dict[str, Any]]] = {
         "BFS": {
             "fn": bfs,
             "info": "Time: O(V + E) | Space: O(V)",
+            "how": "Explores the graph level by level from the start node using a FIFO queue.",
             "render": render_graph,
         },
         "DFS": {
             "fn": dfs,
             "info": "Time: O(V + E) | Space: O(V)",
+            "how": "Explores as far as possible along each branch before backtracking using a stack.",
             "render": render_graph,
         },
         "Dijkstra": {
             "fn": dijkstra,
             "info": "Time: O((V + E) log V) | Space: O(V)",
+            "how": "Greedily selects the unvisited node with the smallest known distance and relaxes its neighbours.",
             "render": render_graph,
         },
     },
@@ -52,38 +58,45 @@ REGISTRY: dict[str, dict[str, dict[str, Any]]] = {
         "BST Inorder": {
             "fn": bst_inorder,
             "info": "Time: O(n) | Space: O(h)",
+            "how": "Visits Left subtree, then Root, then Right subtree, producing sorted order on a BST.",
             "render": render_graph,
         },
         "BST Preorder": {
             "fn": bst_preorder,
             "info": "Time: O(n) | Space: O(h)",
+            "how": "Visits Root first, then Left subtree, then Right subtree.",
             "render": render_graph,
         },
         "BST Postorder": {
             "fn": bst_postorder,
             "info": "Time: O(n) | Space: O(h)",
+            "how": "Visits Left subtree, then Right subtree, then Root last.",
             "render": render_graph,
         },
     },
     "OS Scheduling": {
         "FCFS": {
             "fn": fcfs,
-            "info": "Non-preemptive First-Come, First-Served scheduling.",
+            "info": "Non-preemptive | Time: O(n log n) | Space: O(n)",
+            "how": "Runs processes strictly in the order they arrive in the ready queue.",
             "render": render_scheduling,
         },
         "SJF (Non-preemptive)": {
             "fn": sjf,
-            "info": "Non-preemptive Shortest Job First scheduling.",
+            "info": "Non-preemptive | Time: O(n^2) | Space: O(n)",
+            "how": "Among all arrived processes, picks the one with the smallest burst time.",
             "render": render_scheduling,
         },
         "Priority (Non-preemptive)": {
             "fn": priority_scheduling,
-            "info": "Non-preemptive Priority scheduling (lower number = higher priority).",
+            "info": "Non-preemptive | Time: O(n^2) | Space: O(n)",
+            "how": "Among all arrived processes, picks the one with the highest priority (lowest priority number).",
             "render": render_scheduling,
         },
         "Round Robin": {
             "fn": round_robin,
-            "info": "Preemptive Round Robin scheduling with a fixed time quantum.",
+            "info": "Preemptive | Time: O(n * total_burst / q) | Space: O(n)",
+            "how": "Gives each ready process a fixed time quantum in cyclic order, preempting unfinished ones.",
             "render": render_scheduling,
         },
     },

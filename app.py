@@ -73,7 +73,9 @@ def main() -> None:
 
     algo_name = st.sidebar.selectbox("Algorithm", list(algos.keys()))
     entry = algos[algo_name]
-    st.caption(entry["info"])
+    st.sidebar.info(entry["info"])
+    with st.expander("How this algorithm works"):
+        st.write(entry["how"])
 
     if category == "OS Scheduling":
         default_procs = [
