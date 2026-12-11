@@ -52,8 +52,14 @@ def main() -> None:
     if arr is None:
         return
 
-    steps = entry["fn"](arr)
-    state_key = f"{category}:{algo_name}:{raw_input}"
+    if category == "Searching":
+        target = int(st.number_input("Target value", value=arr[0], step=1))
+        steps = entry["fn"](arr, target)
+        state_key = f"{category}:{algo_name}:{raw_input}:{target}"
+    else:
+        steps = entry["fn"](arr)
+        state_key = f"{category}:{algo_name}:{raw_input}"
+
     render_player(steps, entry["render"], state_key=state_key)
 
 
