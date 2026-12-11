@@ -75,6 +75,28 @@ def main() -> None:
     entry = algos[algo_name]
     st.caption(entry["info"])
 
+    if category == "OS Scheduling":
+        default_procs = [
+            {"pid": "P1", "arrival": 0, "burst": 5, "priority": 2},
+            {"pid": "P2", "arrival": 1, "burst": 3, "priority": 1},
+            {"pid": "P3", "arrival": 2, "burst": 4, "priority": 3},
+        ]
+        edited = st.data_editor(default_procs, num_rows="dynamic", key="proc_table")
+        if not edited or len(edited) > 10:
+            st.error("Please provide between 1 and 10 processes.")
+            return
+        try:
+            if algo_name == "Round Robin":
+                quantum = int(st.number_input("Time Quantum", min_value=1, value=2, step=1))
+                result = entry["fn"](edited, quantum)
+            else:
+                result = entry["fn"](edited)
+        except (ValueError, KeyError, TypeError) as exc:
+            st.error(f"Invalid process table: {exc}")
+            return
+        entry["render"](result)
+        return
+
     if category == "Graphs":
         weighted = algo_name == "Dijkstra"
         default_edges = "A-B:4, A-C:2, B-D:5, C-D:1" if weighted else "A-B, A-C, B-D, C-E"

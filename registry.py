@@ -3,10 +3,12 @@
 from typing import Any
 
 from algorithms.graphs import bfs, dfs, dijkstra
+from algorithms.scheduling import fcfs, priority_scheduling, round_robin, sjf
 from algorithms.searching import binary_search, linear_search
 from algorithms.sorting import bubble_sort
 from algorithms.trees import bst_inorder, bst_postorder, bst_preorder
 from visuals.bars import render_bars
+from visuals.gantt import render_scheduling
 from visuals.graph_view import render_graph
 
 REGISTRY: dict[str, dict[str, dict[str, Any]]] = {
@@ -63,5 +65,26 @@ REGISTRY: dict[str, dict[str, dict[str, Any]]] = {
             "render": render_graph,
         },
     },
-    "OS Scheduling": {},
+    "OS Scheduling": {
+        "FCFS": {
+            "fn": fcfs,
+            "info": "Non-preemptive First-Come, First-Served scheduling.",
+            "render": render_scheduling,
+        },
+        "SJF (Non-preemptive)": {
+            "fn": sjf,
+            "info": "Non-preemptive Shortest Job First scheduling.",
+            "render": render_scheduling,
+        },
+        "Priority (Non-preemptive)": {
+            "fn": priority_scheduling,
+            "info": "Non-preemptive Priority scheduling (lower number = higher priority).",
+            "render": render_scheduling,
+        },
+        "Round Robin": {
+            "fn": round_robin,
+            "info": "Preemptive Round Robin scheduling with a fixed time quantum.",
+            "render": render_scheduling,
+        },
+    },
 }
